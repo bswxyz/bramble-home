@@ -3,7 +3,7 @@
 **Live:** https://bswxyz.github.io/bramble-home/ · **Build notes:** https://bswxyz.github.io/bramble-home/guide/
 
 A home-goods & plant-care DTC brand that makes keeping plants alive feel easy and warm —
-part of the [Fable 25 design showcase](https://bswxyz.github.io/fable-hub/).
+part of the [Parable 25 design showcase](https://bswxyz.github.io/fable-hub/).
 
 ---
 
@@ -96,5 +96,5 @@ progressive-enhancement layer.
 
 ## License
 
-[MIT](LICENSE). Design & build by **Fable** (Anthropic's Claude). The hero image is
+[MIT](LICENSE). Design & build by **Parable** (Anthropic's Claude). The hero image is
 AI-generated; the brand and all figures are fictional.

@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>document.documentElement.classList.add('js')</script><title>How Bramble was built — design &amp; build notes</title><meta name="description" content="Build notes for Bramble: an Astro-built plant-care DTC site with morphing organic blobs, draw-on botanical linework, and a three-question plant-matching quiz."><meta name="theme-color" content="#efe6d6"><meta name="color-scheme" content="light"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 27 C 15 18 15 12 15 6 M15 14 C 15 8 10 4 4 4.5 C 4.5 11 9 14.5 15 14 M15 11 C 15 6 20 3 26 3.5 C 25.5 10 21 12.5 15 11' fill='none' stroke='%2335513a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:ital,wght@0,400..600;1,400..500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/bramble-home/_astro/guide.CLbb43GF.css"></head> <body> <div class="bg-wash" aria-hidden="true"></div> <a class="skip-link" href="#main">Skip to content</a> <main class="guide-main" id="main"> <div class="g-wrap"> <a class="g-back" href="/bramble-home/">&larr; bramble</a> <h1>How this was <span class="serif-i">built.</span></h1> <p class="lede">
+Bramble is a fictional home-goods &amp; plant-care DTC brand — one site in a
+      25-site design showcase, each with its own identity, stack, and signature
+      technique. These are the honest build notes.
+</p> <h2>The idea</h2> <p>
+Plant commerce has a trust problem: people don't avoid buying plants because they
+      dislike plants — they avoid buying plants because they've killed plants. So the whole
+      site is engineered around forgiveness. The headline is a pardon ("Plants that forgive
+      you"), every plant is scored 1–5 for light, water, and effort in plain dots, the badges
+      are blunt ("Hard to kill", "Thrives on neglect"), and the guarantee is written like a
+      friend talking ("no photos of the crime scene required").
+</p> <p>
+The patterns came from studying shipped plant-care and DTC products on Mobbin: Greg's
+      plain-language care chips and first-plant-person microcopy, Little Amps Coffee's
+      comparable meter trio on every product card, Yellowbird's corner badge pills and
+      filled-icon heat meters, and Dollar Shave Club's confident quiz teaser. Plants are
+      presented as characters with the Latin name demoted to mono small type — you bond
+      with "The Introvert", not with <em>Sansevieria taciturna</em>.
+</p> <h2>The stack</h2> <p> <strong>Astro 5</strong>, static output, zero client framework. The choice is deliberate:
+      the page is 95% content that never changes — cards, illustrations, copy — and Astro
+      renders all of it to plain HTML at build time. The six plant cards and six hidden
+      quiz-result cards are the <em>same component</em> (<code>PlantCard.astro</code>)
+      rendered twelve times at build, so the quiz needs no client-side templating at all.
+</p> <ul> <li>One global stylesheet with design tokens in <code>:root</code>; Astro hashes and inlines what it should.</li> <li>One vanilla <code>&lt;script&gt;</code> (TypeScript, bundled by Astro) for reveals, draw-ons, counters, and the quiz — about 130 lines.</li> <li>Type: <strong>DM Serif Display</strong> for the botanical voice, <strong>Work Sans</strong> for body, <strong>DM Mono</strong> for care data — the mono is doing the "plant nursery label" job.</li> <li>GitHub Pages project site: <code>base: '/bramble-home'</code>, built to <code>./docs</code> so Pages serves straight from the main branch.</li> </ul> <h2>Signature technique 1 — organic blobs that morph</h2> <p>
+Every image mask and backdrop is a blob made from an eight-value
+<code>border-radius</code>. Animating between three radius states makes the shape
+      slowly breathe — the hero photo is a living shape, not a rectangle:
+</p> <pre><code>.blob { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+
+@keyframes blob-morph {
+  0%,100% { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+  33%     { border-radius: 45% 55% 48% 52% / 56% 44% 58% 42%; }
+  66%     { border-radius: 52% 48% 42% 58% / 44% 58% 46% 56%; }
+}
+.blob--morph { animation: blob-morph 18s ease-in-out infinite; }</code></pre> <p>
+The trick to keeping it organic: the horizontal and vertical radii never match, and the
+      background blob runs the same keyframes <em>reversed at a different duration</em>
+(26s vs 18s), so the two shapes drift out of phase forever. Under
+<code>prefers-reduced-motion</code> the animation is removed and the blob holds its
+      first frame — still a blob, just a calm one.
+</p> <h2>Signature technique 2 — botanical linework that draws itself</h2> <p>
+The vine down the hero edge and the CTA leaves are stroke-only SVGs. Each path gets
+<code>pathLength="1"</code>, which normalizes its length so one CSS rule animates
+      every path regardless of geometry:
+</p> <pre><code>&lt;path pathLength=&quot;1&quot; style=&quot;--i:1&quot; d=&quot;M27 96 C 18 88 ...&quot; /&gt;
+
+.draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;               /* hidden: dash exactly off the path */
+  transition: stroke-dashoffset 1.6s var(--ease-settle);
+  transition-delay: calc(var(--i, 0) * .22s);
+}
+.draw.drawn path { stroke-dashoffset: 0; }   /* added by IntersectionObserver */</code></pre> <p>
+The stem is <code>--i:0</code> and each leaf increments, so the vine grows stem-first,
+      leaves after — the same choreography a real vine would use. Without JavaScript the
+<code>html:not(.js)</code> fallback sets the offset to zero, so the artwork is simply
+      already drawn.
+</p> <h2>Signature technique 3 — a quiz with no framework</h2> <p>
+The "find your plant" quiz is three chip-toggle questions scoring six plant profiles.
+      All six result cards are prerendered and hidden; the client script only picks which
+<code>hidden</code> attribute to remove. Matching is a tiny penalty function —
+      distance from your light, water demands over your attention budget, and a hard filter
+      on pet safety:
+</p> <pre><code>let score = -Math.abs(plant.sun - sunPref) * 2
+  - Math.max(0, plant.water  - attentionCap) * 2
+  - Math.max(0, plant.effort - attentionCap) * 3;
+if (care === &#39;hover&#39;) score += Math.min(plant.water, 4) * .75;
+if (pets === &#39;yes&#39; &amp;&amp; !plant.petSafe) continue;  // hard filter</code></pre> <p>
+Effort is penalized harder than water (×3 vs ×2) because giving a forgetful person a
+      calathea is how you lose a customer. The chips are real <code>&lt;button&gt;</code>
+elements with <code>aria-pressed</code>, the whole thing is keyboard-operable, and the
+      result container is an <code>aria-live="polite"</code> region so screen readers hear
+      the match change.
+</p> <h2>Details that matter</h2> <ul> <li><strong>The easing is the brand.</strong> <code>--ease-grow: cubic-bezier(.26,1.25,.38,1)</code> has a soft overshoot — things settle like a stem finding vertical. Reveals use a damped companion curve so text never bounces.</li> <li><strong>Care meters are honest UI, not decoration.</strong> Filled dots are <code>aria-hidden</code>, with a visually-hidden "2 of 5" so the data survives a screen reader.</li> <li><strong>Contrast was checked, not vibes-checked.</strong> Fern on ecru is ~7:1 and carries all text; the leaf and clay tones sit below 3:1, so they're restricted to icons, dots, stripes, and rules — never prose.</li> <li><strong>One photograph, everything else drawn.</strong> The pothos hero is the only raster asset; all six plants, four tools, vines, and leaves are hand-written SVG paths inheriting the palette via <code>var(--fern)</code>.</li> <li><strong>Progressive enhancement.</strong> A synchronous one-liner adds <code>.js</code> to <code>&lt;html&gt;</code>; every reveal, draw-on, and counter has a no-JS and reduced-motion final state. Content is never permanently hidden.</li> <li><strong>The illustrations dodge an id collision.</strong> Because each plant renders twice (grid + quiz result), every SVG's <code>&lt;defs&gt;</code> ids get a per-render suffix.</li> </ul> <h2>Ship it</h2> <p>Astro builds the static site into <code>docs/</code>, and GitHub Pages serves it from the main branch:</p> <pre><code>// astro.config.mjs
+export default defineConfig({
+  site: &#39;https://bswxyz.github.io&#39;,
+  base: &#39;/bramble-home&#39;,
+  outDir: &#39;./docs&#39;,
+});</code></pre> <pre><code>npm run build
+git add -A &amp;&amp; git commit
+gh repo create bswxyz/bramble-home --public --source . --push
+gh api --method POST /repos/bswxyz/bramble-home/pages \
+  -f &quot;source[branch]=main&quot; -f &quot;source[path]=/docs&quot;</code></pre> <p>
+A <code>.nojekyll</code> file in <code>public/</code> keeps Pages from running the
+      output through Jekyll. Total payload is one compressed photo, one CSS file, one small
+      JS bundle, and three font families — the rest is markup.
+</p> <p style="margin-top:3rem" class="mono"> <a href="/bramble-home/">&larr; back to the plants</a> </p> </div> </main> </body></html>

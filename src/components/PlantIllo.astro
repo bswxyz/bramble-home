@@ -1,0 +1,145 @@
+---
+// Botanical linework illustrations — one per plant character.
+// Stroke-based, no fills: reads as pen drawing on the blob backdrop.
+// `uid` keeps <defs> ids unique when the same plant renders twice
+// (grid card + hidden quiz-result card).
+interface Props { kind: string; label: string; }
+const { kind, label } = Astro.props;
+const uid = kind.slice(0, 2) + Math.random().toString(36).slice(2, 7);
+---
+{kind === 'optimist' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id={`${uid}-leaf`}>
+        <path d="M0 -2 C -9 -7 -17 1 -11 10 C -7 16 -2 19 0 24 C 2 19 7 16 11 10 C 17 1 9 -7 0 -2 Z" />
+        <path d="M0 3 L0 16" stroke="var(--leaf)" stroke-width="1.6" />
+      </g>
+    </defs>
+    <path d="M78 128 h64" />
+    <path d="M82 132 L86 166 Q87 172 94 172 h32 Q133 172 134 166 L138 132" />
+    <path d="M86 142 h48" stroke="var(--clay)" stroke-width="1.8" />
+    <path d="M106 126 C 92 102 64 98 44 116" stroke-width="2" />
+    <path d="M114 126 C 130 98 164 92 184 112" stroke-width="2" />
+    <path d="M110 126 C 108 102 116 90 128 80" stroke-width="2" />
+    <use href={`#${uid}-leaf`} transform="translate(84 102) rotate(-42)" />
+    <use href={`#${uid}-leaf`} transform="translate(58 102) rotate(-70) scale(.88)" />
+    <use href={`#${uid}-leaf`} transform="translate(42 120) rotate(-96) scale(.74)" />
+    <use href={`#${uid}-leaf`} transform="translate(140 100) rotate(44)" />
+    <use href={`#${uid}-leaf`} transform="translate(166 96) rotate(72) scale(.86)" />
+    <use href={`#${uid}-leaf`} transform="translate(186 116) rotate(100) scale(.72)" />
+    <use href={`#${uid}-leaf`} transform="translate(120 94) rotate(18) scale(.85)" />
+    <use href={`#${uid}-leaf`} transform="translate(130 80) rotate(34) scale(.7)" />
+  </svg>
+)}
+{kind === 'introvert' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 128 h64" />
+    <path d="M82 132 L86 166 Q87 172 94 172 h32 Q133 172 134 166 L138 132" />
+    <path d="M86 142 h48" stroke="var(--clay)" stroke-width="1.8" />
+    <path d="M110 128 C 104 92 106 56 110 30 C 114 56 116 94 110 128 Z" />
+    <path d="M92 128 C 84 100 84 74 92 52 C 100 72 100 102 96 128 Z" />
+    <path d="M128 128 C 136 98 138 70 130 46 C 122 68 120 100 124 128 Z" />
+    <path d="M80 128 C 74 110 74 94 80 80 C 86 94 86 112 84 128 Z" stroke-width="2" />
+    <path d="M140 128 C 146 112 148 96 142 84 C 136 96 136 114 138 128 Z" stroke-width="2" />
+    <path d="M108 96 C 110 92 112 92 113 96 M106 66 C 108 62 111 62 112 66" stroke="var(--leaf)" stroke-width="1.8" />
+    <path d="M89 96 C 91 92 93 92 94 96 M129 88 C 131 84 133 84 134 88" stroke="var(--leaf)" stroke-width="1.8" />
+  </svg>
+)}
+{kind === 'showoff' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id={`${uid}-leaf`}>
+        <path d="M0 0 C -6 8 -20 8 -24 -2 C -28 -14 -20 -30 0 -44 C 20 -30 28 -14 24 -2 C 20 8 6 8 0 0 Z" />
+        <path d="M0 -4 L0 -38" stroke-width="1.8" />
+        <path d="M-20 -6 L-7 -14 M-16 -19 L-5 -25 M20 -6 L7 -14 M16 -19 L5 -25" stroke-width="1.8" />
+        <circle cx="-3.5" cy="-30" r="1.5" stroke="var(--leaf)" stroke-width="1.5" />
+        <circle cx="3.5" cy="-33" r="1.5" stroke="var(--leaf)" stroke-width="1.5" />
+      </g>
+    </defs>
+    <path d="M78 128 h64" />
+    <path d="M82 132 L86 166 Q87 172 94 172 h32 Q133 172 134 166 L138 132" />
+    <path d="M86 142 h48" stroke="var(--clay)" stroke-width="1.8" />
+    <path d="M108 128 C 104 108 92 96 78 90" stroke-width="2" />
+    <path d="M112 128 C 114 106 128 92 142 86" stroke-width="2" />
+    <path d="M110 128 C 110 108 110 90 109 74" stroke-width="2" />
+    <use href={`#${uid}-leaf`} transform="translate(76 92) rotate(-24)" />
+    <use href={`#${uid}-leaf`} transform="translate(144 88) rotate(22)" />
+    <use href={`#${uid}-leaf`} transform="translate(109 74) rotate(-2) scale(.82)" />
+  </svg>
+)}
+{kind === 'diva' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <g id={`${uid}-leaf`}>
+        <path d="M0 0 C -10 -5 -15 -18 -9 -31 C -5 -39 5 -39 9 -31 C 15 -18 10 -5 0 0 Z" />
+        <path d="M0 -3 L0 -32" stroke-width="1.6" />
+        <path d="M-7 -12 C -4 -14 -2 -16 -1 -18 M7 -12 C 4 -14 2 -16 1 -18 M-8 -22 C -5 -24 -3 -26 -1 -28 M8 -22 C 5 -24 3 -26 1 -28" stroke="var(--clay)" stroke-width="1.6" />
+      </g>
+    </defs>
+    <path d="M78 128 h64" />
+    <path d="M82 132 L86 166 Q87 172 94 172 h32 Q133 172 134 166 L138 132" />
+    <path d="M86 142 h48" stroke="var(--clay)" stroke-width="1.8" />
+    <path d="M108 128 C 102 112 92 100 82 92" stroke-width="1.8" />
+    <path d="M112 128 C 118 110 128 98 140 90" stroke-width="1.8" />
+    <path d="M110 128 C 108 108 106 90 104 74" stroke-width="1.8" />
+    <path d="M111 128 C 116 114 124 76 130 62" stroke-width="1.8" />
+    <path d="M109 128 C 104 116 94 76 88 64" stroke-width="1.8" />
+    <use href={`#${uid}-leaf`} transform="translate(82 94) rotate(-42)" />
+    <use href={`#${uid}-leaf`} transform="translate(140 92) rotate(44)" />
+    <use href={`#${uid}-leaf`} transform="translate(104 76) rotate(-10) scale(1.05)" />
+    <use href={`#${uid}-leaf`} transform="translate(130 64) rotate(24) scale(.95)" />
+    <use href={`#${uid}-leaf`} transform="translate(88 66) rotate(-26) scale(.95)" />
+  </svg>
+)}
+{kind === 'survivor' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id={`${uid}-lft`} d="M0 0 C -5 -3 -6 -10 0 -15 C 6 -10 5 -3 0 0 Z" />
+    </defs>
+    <path d="M78 128 h64" />
+    <path d="M82 132 L86 166 Q87 172 94 172 h32 Q133 172 134 166 L138 132" />
+    <path d="M86 142 h48" stroke="var(--clay)" stroke-width="1.8" />
+    <path d="M106 128 C 96 104 90 76 96 44" stroke-width="2" />
+    <path d="M114 128 C 124 102 130 74 122 42" stroke-width="2" />
+    <path d="M110 128 C 108 110 108 92 110 76" stroke-width="2" />
+    <use href={`#${uid}-lft`} transform="translate(99 106) rotate(-46)" />
+    <use href={`#${uid}-lft`} transform="translate(94 90) rotate(-52) scale(.95)" />
+    <use href={`#${uid}-lft`} transform="translate(92 72) rotate(-58) scale(.9)" />
+    <use href={`#${uid}-lft`} transform="translate(93 56) rotate(-64) scale(.8)" />
+    <use href={`#${uid}-lft`} transform="translate(103 100) rotate(38) scale(.95)" />
+    <use href={`#${uid}-lft`} transform="translate(99 82) rotate(32) scale(.9)" />
+    <use href={`#${uid}-lft`} transform="translate(97 64) rotate(26) scale(.8)" />
+    <use href={`#${uid}-lft`} transform="translate(121 104) rotate(48)" />
+    <use href={`#${uid}-lft`} transform="translate(126 88) rotate(54) scale(.95)" />
+    <use href={`#${uid}-lft`} transform="translate(127 70) rotate(60) scale(.9)" />
+    <use href={`#${uid}-lft`} transform="translate(125 54) rotate(66) scale(.8)" />
+    <use href={`#${uid}-lft`} transform="translate(117 98) rotate(-34) scale(.95)" />
+    <use href={`#${uid}-lft`} transform="translate(121 80) rotate(-28) scale(.9)" />
+    <use href={`#${uid}-lft`} transform="translate(122 62) rotate(-22) scale(.8)" />
+    <use href={`#${uid}-lft`} transform="translate(109 92) rotate(-8) scale(.9)" />
+    <use href={`#${uid}-lft`} transform="translate(110 78) rotate(6) scale(.8)" />
+  </svg>
+)}
+{kind === 'romantic' && (
+  <svg viewBox="0 0 220 180" role="img" aria-label={label} fill="none" stroke="var(--fern)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <path id={`${uid}-pair`} d="M0 0 C -5 -2 -9 -7 -9 -12 M0 0 C 5 -2 9 -7 9 -12" />
+      <g id={`${uid}-frond`}>
+        <path d="M0 2 L0 -60" stroke-width="2" />
+        <use href={`#${uid}-pair`} transform="translate(0 -12)" />
+        <use href={`#${uid}-pair`} transform="translate(0 -22) scale(.92)" />
+        <use href={`#${uid}-pair`} transform="translate(0 -32) scale(.82)" />
+        <use href={`#${uid}-pair`} transform="translate(0 -42) scale(.7)" />
+        <use href={`#${uid}-pair`} transform="translate(0 -52) scale(.55)" />
+      </g>
+    </defs>
+    <path d="M80 128 h60" />
+    <path d="M84 132 C 84 154 94 164 110 164 C 126 164 136 154 136 132" />
+    <path d="M88 142 h44" stroke="var(--clay)" stroke-width="1.8" />
+    <use href={`#${uid}-frond`} transform="translate(110 126) rotate(-52)" />
+    <use href={`#${uid}-frond`} transform="translate(110 126) rotate(-26) scale(1.05)" />
+    <use href={`#${uid}-frond`} transform="translate(110 126) scale(1.1)" />
+    <use href={`#${uid}-frond`} transform="translate(110 126) rotate(26) scale(1.05)" />
+    <use href={`#${uid}-frond`} transform="translate(110 126) rotate(52)" />
+  </svg>
+)}

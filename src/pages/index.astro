@@ -1,0 +1,542 @@
+---
+import '../styles/global.css';
+import PlantCard from '../components/PlantCard.astro';
+import ToolIllo from '../components/ToolIllo.astro';
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : rawBase + '/';
+
+const plants = [
+  { id: 'optimist', kind: 'optimist', name: 'The Optimist', latin: 'Epipremnum optimum', price: '$34',
+    badge: 'Hard to kill', pet: false, sun: 2, water: 2, effort: 1,
+    say: "I'll grow a foot a month and root in a glass of water, if you ever feel like sharing me.",
+    alt: 'Line illustration of a golden pothos trailing over the rim of a tapered pot' },
+  { id: 'introvert', kind: 'introvert', name: 'The Introvert', latin: 'Sansevieria taciturna', price: '$38',
+    badge: 'Thrives on neglect', pet: false, sun: 1, water: 1, effort: 1,
+    say: 'Water me twice a month, then leave me alone. I mean this in the nicest possible way.',
+    alt: 'Line illustration of a snake plant with tall upright blades in a pot' },
+  { id: 'showoff', kind: 'showoff', name: 'The Show-off', latin: 'Monstera theatrica', price: '$52',
+    badge: 'Fast grower', badgeClay: true, pet: false, sun: 3, water: 2, effort: 2,
+    say: "Give me a bright corner and I'll turn it into a jungle by autumn. Holes included, free.",
+    alt: 'Line illustration of a monstera with three big split leaves in a pot' },
+  { id: 'diva', kind: 'diva', name: 'The Diva', latin: 'Calathea dramatica', price: '$44',
+    badge: 'Worth the drama', badgeClay: true, pet: true, sun: 2, water: 4, effort: 4,
+    say: 'I fold my leaves at night and gossip about your watering schedule. Worth it, though.',
+    alt: 'Line illustration of a calathea with striped oval leaves fanning from a pot' },
+  { id: 'survivor', kind: 'survivor', name: 'The Survivor', latin: 'Zamioculcas indestructa', price: '$42',
+    badge: 'Hard to kill', pet: false, sun: 1, water: 1, effort: 1,
+    say: "I survived a shipping container, a dark office, and someone named Greg. You'll be fine.",
+    alt: 'Line illustration of a ZZ plant with arching leafleted stems in a pot' },
+  { id: 'romantic', kind: 'romantic', name: 'The Romantic', latin: 'Nephrolepis amorosa', price: '$29',
+    badge: 'Loves bathrooms', pet: true, sun: 2, water: 3, effort: 3,
+    say: "Mist me every morning and I'll pretend we live in a Victorian conservatory.",
+    alt: 'Line illustration of a Boston fern with five arching fronds in a round bowl' },
+];
+
+const matchReasons: Record<string, string> = {
+  optimist: 'Easygoing about light, forgiving about water, and grows fast enough to feel like praise.',
+  introvert: 'Happy in your dim corner, and genuinely prefers being forgotten for weeks at a time.',
+  showoff: "You've got the light and the attention. This one will put on a show for both.",
+  diva: "You check leaves daily — you two are going to be dramatic together. Pet-safe, too.",
+  survivor: 'Tolerates low light, missed waterings, and moving house. The cast-iron pan of plants.',
+  romantic: "Loves the attention you're offering, safe for curious noses, happiest slightly damp.",
+};
+
+const tools = [
+  { kind: 'planter', name: 'The Tumble Planter', price: '$28',
+    note: 'Hand-thrown stoneware with an actual drainage hole. Saucer included, guilt not.',
+    alt: 'Line illustration of a tapered stoneware planter with a seedling above it' },
+  { kind: 'mister', name: 'Brass Morning Mister', price: '$24',
+    note: 'A fine, even fog. Doubles as light cardio for your forearm.',
+    alt: 'Line illustration of a round brass mister spraying a fine mist' },
+  { kind: 'can', name: 'The Long-Reach Can', price: '$42',
+    note: 'One litre, slow spout, reaches the shelf you regret installing.',
+    alt: 'Line illustration of a watering can with a long thin spout' },
+  { kind: 'kit', name: 'Snip & Scoop Kit', price: '$30',
+    note: 'Sharp snips and a soil scoop, for repotting days and dramatic haircuts.',
+    alt: 'Line illustration of pruning snips crossed beside a soil scoop' },
+];
+
+const ticker = [
+  'Ships in plantable boxes',
+  '60-day no-guilt guarantee',
+  'Pet-safe options marked',
+  'Care card in every pot',
+  'Grown in our Oregon greenhouse',
+];
+
+const title = 'Bramble — plants that forgive you';
+const description = 'Houseplants, handmade planters, and honest plant-care tools. Six nearly-unkillable plants, a 20-second matching quiz, and care instructions written for people with jobs.';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>document.documentElement.classList.add('js')</script>
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#efe6d6" />
+<meta name="color-scheme" content="light" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={`https://bswxyz.github.io${base}assets/hero.jpg`} />
+<link rel="icon" href={`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 27 C 15 18 15 12 15 6 M15 14 C 15 8 10 4 4 4.5 C 4.5 11 9 14.5 15 14 M15 11 C 15 6 20 3 26 3.5 C 25.5 10 21 12.5 15 11' fill='none' stroke='%2335513a' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E`} />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:ital,wght@0,400..600;1,400..500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+<div class="bg-wash" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href={base}>
+      <svg viewBox="0 0 30 30" fill="none" stroke="var(--fern)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M15 27 C 15 18 15 12 15 6" />
+        <path d="M15 14 C 15 8 10 4 4 4.5 C 4.5 11 9 14.5 15 14" />
+        <path d="M15 11 C 15 6 20 3 26 3.5 C 25.5 10 21 12.5 15 11" />
+      </svg>
+      Bramble
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#plants">Plants</a>
+      <a href="#quiz">Find yours</a>
+      <a href="#planters">Planters</a>
+      <a href="#club">Care Club</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-vine" aria-hidden="true">
+      <svg viewBox="0 0 60 640" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="draw" preserveAspectRatio="xMidYMin meet">
+        <path pathLength="1" style="--i:0" d="M30 0 C 18 70 44 120 30 190 C 16 260 46 320 30 400 C 16 470 42 540 30 640" />
+        <path pathLength="1" style="--i:1" d="M27 96 C 18 88 12 78 13 66 C 25 68 30 80 28 94" />
+        <path pathLength="1" style="--i:2" d="M35 210 C 44 202 50 192 49 180 C 37 182 32 194 34 208" />
+        <path pathLength="1" style="--i:3" d="M25 330 C 16 322 10 312 11 300 C 23 302 28 314 26 328" />
+        <path pathLength="1" style="--i:4" d="M34 470 C 43 462 49 452 48 440 C 36 442 31 454 33 468" />
+        <path pathLength="1" style="--i:5" d="M26 580 C 17 572 11 562 12 550 C 24 552 29 564 27 578" />
+      </svg>
+    </div>
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Bramble · Houseplants &amp; honest tools</p>
+        <h1>
+          <span class="hero-line-wrap"><span class="hero-line" style="--i:0">Plants that</span></span>
+          <span class="hero-line-wrap"><span class="hero-line serif-i" style="--i:1">forgive you.</span></span>
+        </h1>
+        <p class="hero-lede">
+          Six nearly-unkillable houseplants, hand-thrown planters, and care instructions
+          written for people with jobs. Delivered alive — and guaranteed to stay that way
+          for sixty days.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#plants">Meet the plants</a>
+          <a class="btn btn--ghost" href="#quiz">Find your plant <span class="arr" aria-hidden="true">&rarr;</span></a>
+        </div>
+        <p class="care-legend">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+            light
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 C 12 3 5.5 10.5 5.5 15 a6.5 6.5 0 0 0 13 0 C 18.5 10.5 12 3 12 3 Z"/></svg>
+            water
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 v-8"/><path d="M12 13 C 12 8 8 6 3.5 6.5 C 4 11 8 13 12 13 Z"/><path d="M12 11 C 12 7 15 4.5 20.5 5 C 20 9.5 16 11.5 12 11 Z"/></svg>
+            effort
+          </span>
+          <span>scored 1–5, honestly</span>
+        </p>
+      </div>
+      <figure class="hero-fig">
+        <div class="hero-blob-back blob blob--morph-slow" aria-hidden="true"></div>
+        <div class="hero-blob-dot blob blob--morph" aria-hidden="true"></div>
+        <div class="hero-mask blob blob--morph">
+          <img src={`${base}assets/hero.jpg`} width="1264" height="848"
+            alt="A golden pothos in a clay pot on a wooden stool, lit by warm window light"
+            fetchpriority="high" />
+        </div>
+        <div class="float-chip" role="presentation">
+          <span class="chip-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C 12 3 5.5 10.5 5.5 15 a6.5 6.5 0 0 0 13 0 C 18.5 10.5 12 3 12 3 Z"/></svg>
+          </span>
+          <span>
+            <strong>The Optimist</strong>
+            <span class="mono">water in 9 days · doing great</span>
+          </span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker reveal">
+    <ul>
+      {ticker.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+
+  <!-- ============ THE PLANTS ============ -->
+  <section class="section" id="plants">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">The plants</p>
+        <h2>Six characters. <span class="serif-i">Zero judgment.</span></h2>
+        <p class="sub">
+          Every plant gets an honest score for light, water, and effort — measured in dots,
+          not horticulture degrees. The badges mean exactly what they say.
+        </p>
+      </header>
+      <div class="plant-grid">
+        {plants.map((p, i) => (
+          <div class="reveal" style={`--d:${i % 3}`}>
+            <PlantCard plant={p} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="section quiz-sec" id="quiz">
+    <div class="quiz-blob blob blob--morph" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Find your plant</p>
+        <h2>The easiest quiz <span class="serif-i">in horticulture.</span></h2>
+        <p class="sub">
+          Three questions, twenty seconds, one plant that actually fits your life.
+          No email required — we're a demo, not a newsletter.
+        </p>
+      </header>
+      <div class="quiz-grid">
+        <div class="reveal" id="quiz-form">
+          <div class="quiz-q" role="group" aria-labelledby="q-light">
+            <p class="q-label" id="q-light"><span class="q-num">01</span> How's your light?</p>
+            <div class="chips">
+              <button type="button" class="chip" data-q="light" data-v="dim" aria-pressed="false">A dim-ish corner</button>
+              <button type="button" class="chip" data-q="light" data-v="medium" aria-pressed="false">Bright, no direct sun</button>
+              <button type="button" class="chip" data-q="light" data-v="sunny" aria-pressed="false">Sun for days</button>
+            </div>
+          </div>
+          <div class="quiz-q" role="group" aria-labelledby="q-care">
+            <p class="q-label" id="q-care"><span class="q-num">02</span> Honestly — how much attention?</p>
+            <div class="chips">
+              <button type="button" class="chip" data-q="care" data-v="forget" aria-pressed="false">I will forget</button>
+              <button type="button" class="chip" data-q="care" data-v="weekends" aria-pressed="false">Most weekends</button>
+              <button type="button" class="chip" data-q="care" data-v="hover" aria-pressed="false">I hover, lovingly</button>
+            </div>
+          </div>
+          <div class="quiz-q" role="group" aria-labelledby="q-pets">
+            <p class="q-label" id="q-pets"><span class="q-num">03</span> Any leaf-chewers at home?</p>
+            <div class="chips">
+              <button type="button" class="chip" data-q="pets" data-v="yes" aria-pressed="false">Cats, dogs, or toddlers</button>
+              <button type="button" class="chip" data-q="pets" data-v="no" aria-pressed="false">No pets</button>
+            </div>
+          </div>
+          <p class="quiz-note">Answers update the match instantly. <button type="button" id="quiz-reset">Start over</button></p>
+        </div>
+        <div class="quiz-result reveal" style="--d:2" aria-live="polite" id="quiz-result">
+          <div class="match-empty" id="match-empty">
+            <svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M30 52 C 30 38 30 30 30 18" />
+              <path d="M30 32 C 30 22 21 15 10 16 C 11 28 20 33 30 32" />
+              <path d="M30 26 C 30 17 38 11 50 12 C 49 24 40 28 30 26" />
+            </svg>
+            <p>Answer all three and we'll introduce you to someone leafy.</p>
+            <span class="steps" id="quiz-progress">0 of 3 answered</span>
+          </div>
+          {plants.map((p) => (
+            <figure class="match-card" data-match={p.id} hidden>
+              <span class="match-kicker">Your match</span>
+              <p class="match-reason sub" style="margin-bottom:1rem;color:var(--dim)">{matchReasons[p.id]}</p>
+              <PlantCard plant={p} />
+            </figure>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLANTERS & TOOLS ============ -->
+  <section class="section" id="planters">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <p class="eyebrow">Planters &amp; tools</p>
+        <h2>The supporting cast.</h2>
+        <p class="sub">
+          Hand-finished stoneware and tools that do one job well. Everything drains,
+          everything's replaceable, nothing's precious.
+        </p>
+      </header>
+      <div class="tool-grid">
+        {tools.map((t, i) => (
+          <article class="tool-card reveal" style={`--d:${i}`}>
+            <div class="illo-blob">
+              <ToolIllo kind={t.kind} label={t.alt} />
+            </div>
+            <h3>{t.name}</h3>
+            <p class="tool-note">{t.note}</p>
+            <span class="price">{t.price}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARE CLUB ============ -->
+  <section class="section" id="club">
+    <div class="wrap">
+      <div class="club-band reveal">
+        <p class="eyebrow">The Care Club</p>
+        <h2>Selling you the plant is half the job. <span class="serif-i">Keeping it alive is the other half.</span></h2>
+        <p class="sub">
+          Every plant ships with a care card, a mono-spaced watering schedule, and a standing
+          invitation to send us worried photos of leaves.
+        </p>
+        <div class="stats" id="stats">
+          <div class="stat">
+            <span class="num"><span class="count" data-to="48214" data-comma>48,214</span></span>
+            <span class="lbl">plants shipped</span>
+          </div>
+          <div class="stat">
+            <span class="num"><span class="count" data-to="94" data-suffix="%">94%</span></span>
+            <span class="lbl">alive at one year</span>
+          </div>
+          <div class="stat">
+            <span class="num"><span class="count" data-to="132">132</span></span>
+            <span class="lbl">free care guides</span>
+          </div>
+          <div class="stat">
+            <span class="num"><span class="count" data-to="6" data-suffix="h">6h</span></span>
+            <span class="lbl">avg human reply</span>
+          </div>
+        </div>
+        <div class="club-foot">
+          <p class="guarantee">
+            <strong>The no-guilt guarantee:</strong> if a plant dies in your first sixty days,
+            that's on us — replaced free, no interrogation, no photos of the crime scene required.
+          </p>
+          <a class="btn btn--onfern" href="#plants">Join free — get the guides</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="section cta-sec">
+    <div class="cta-leaves" aria-hidden="true">
+      <svg viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="draw">
+        <path pathLength="1" style="--i:0" d="M40 260 C 60 200 90 150 150 110" />
+        <path pathLength="1" style="--i:1" d="M84 208 C 60 196 46 176 46 148 C 76 152 92 174 90 202" />
+        <path pathLength="1" style="--i:2" d="M120 156 C 98 142 88 120 92 92 C 120 100 132 124 126 152" />
+        <path pathLength="1" style="--i:3" d="M150 112 C 136 90 136 66 150 42 C 170 62 172 88 158 108" />
+      </svg>
+      <svg viewBox="0 0 240 260" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="draw flip">
+        <path pathLength="1" style="--i:0" d="M40 260 C 60 200 90 150 150 110" />
+        <path pathLength="1" style="--i:1" d="M84 208 C 60 196 46 176 46 148 C 76 152 92 174 90 202" />
+        <path pathLength="1" style="--i:2" d="M120 156 C 98 142 88 120 92 92 C 120 100 132 124 126 152" />
+        <path pathLength="1" style="--i:3" d="M150 112 C 136 90 136 66 150 42 C 170 62 172 88 158 108" />
+      </svg>
+    </div>
+    <div class="wrap reveal">
+      <h2>Bring one <span class="serif-i">home.</span></h2>
+      <p class="sub">
+        Plants ship Monday to Wednesday, so nobody spends a weekend in a box.
+        Planters ship whenever — they're very patient.
+      </p>
+      <a class="btn" href="#plants">Meet the plants <span class="arr" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href={base}>
+          <svg viewBox="0 0 30 30" fill="none" stroke="var(--fern)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M15 27 C 15 18 15 12 15 6" />
+            <path d="M15 14 C 15 8 10 4 4 4.5 C 4.5 11 9 14.5 15 14" />
+            <path d="M15 11 C 15 6 20 3 26 3.5 C 25.5 10 21 12.5 15 11" />
+          </svg>
+          Bramble
+        </a>
+        <p class="foot-tag">
+          Plants that forgive you. Planters that don't crack under pressure.
+          Care advice with no Latin required — okay, a little Latin.
+        </p>
+      </div>
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#plants">The plants</a></li>
+          <li><a href="#quiz">Find your plant</a></li>
+          <li><a href="#planters">Planters &amp; tools</a></li>
+          <li><a href="#club">The Care Club</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Help</h3>
+        <ul>
+          <li><a href="#club">Care guides</a></li>
+          <li><a href="#club">Shipping &amp; delivery</a></li>
+          <li><a href="#club">The 60-day guarantee</a></li>
+          <li><a href="#club">Talk to a plant person</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <span>&copy; 2026 Bramble Goods Co. — a fictional brand, built for a design showcase</span>
+      <span>Designed &amp; built by Fable · <a href={`${base}guide/`}>How this was built &rarr;</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- scroll reveals ---------- */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    reveals.forEach((el) => io.observe(el));
+  }
+
+  /* ---------- draw-on botanical linework ---------- */
+  const draws = document.querySelectorAll('.draw');
+  if (reduce || !('IntersectionObserver' in window)) {
+    draws.forEach((el) => el.classList.add('drawn'));
+  } else {
+    const dio = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) { e.target.classList.add('drawn'); dio.unobserve(e.target); }
+      }
+    }, { threshold: 0.25 });
+    draws.forEach((el) => dio.observe(el));
+  }
+
+  /* ---------- counters ---------- */
+  const counts = document.querySelectorAll<HTMLElement>('.count');
+  const fmt = (el: HTMLElement, v: number) => {
+    const s = el.hasAttribute('data-comma') ? Math.round(v).toLocaleString('en-US') : String(Math.round(v));
+    el.textContent = s + (el.dataset.suffix || '');
+  };
+  const runCount = (el: HTMLElement) => {
+    const to = Number(el.dataset.to || 0);
+    const t0 = performance.now();
+    const dur = 1500;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      fmt(el, to * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const stats = document.getElementById('stats');
+  if (stats && !reduce && 'IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        counts.forEach(runCount);
+        cio.disconnect();
+      }
+    }, { threshold: 0.4 });
+    cio.observe(stats);
+  } else {
+    counts.forEach((el) => fmt(el, Number(el.dataset.to || 0)));
+  }
+
+  /* ---------- the quiz ---------- */
+  type Answers = { light?: string; care?: string; pets?: string };
+  const PROFILE: Record<string, { sun: number; water: number; effort: number; pet: boolean }> = {
+    optimist:  { sun: 2, water: 2, effort: 1, pet: false },
+    introvert: { sun: 1, water: 1, effort: 1, pet: false },
+    showoff:   { sun: 3, water: 2, effort: 2, pet: false },
+    survivor:  { sun: 2, water: 1, effort: 1, pet: false },
+    diva:      { sun: 2, water: 4, effort: 4, pet: true },
+    romantic:  { sun: 2, water: 3, effort: 3, pet: true },
+  };
+  // Order breaks score ties: earlier wins.
+  const ORDER = ['optimist', 'introvert', 'showoff', 'survivor', 'diva', 'romantic'];
+  const SUN_PREF: Record<string, number> = { dim: 1, medium: 2, sunny: 3 };
+  const CARE_CAP: Record<string, number> = { forget: 1.5, weekends: 3, hover: 5 };
+
+  const answers: Answers = {};
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const empty = document.getElementById('match-empty');
+  const progress = document.getElementById('quiz-progress');
+  const cards = document.querySelectorAll<HTMLElement>('.match-card');
+
+  const pickMatch = (a: Required<Answers>) => {
+    const sunPref = SUN_PREF[a.light];
+    const cap = CARE_CAP[a.care];
+    let best = ORDER[0];
+    let bestScore = -Infinity;
+    for (const id of ORDER) {
+      const p = PROFILE[id];
+      if (a.pets === 'yes' && !p.pet) continue;
+      let score = -Math.abs(p.sun - sunPref) * 2
+        - Math.max(0, p.water - cap) * 2
+        - Math.max(0, p.effort - cap) * 3;
+      if (a.care === 'hover') score += Math.min(p.water, 4) * 0.75;
+      if (score > bestScore) { bestScore = score; best = id; }
+    }
+    return best;
+  };
+
+  const render = () => {
+    const n = ['light', 'care', 'pets'].filter((k) => (answers as any)[k]).length;
+    if (progress) progress.textContent = `${n} of 3 answered`;
+    if (n < 3) {
+      cards.forEach((c) => { c.hidden = true; c.classList.remove('pop'); });
+      if (empty) empty.hidden = false;
+      return;
+    }
+    const match = pickMatch(answers as Required<Answers>);
+    if (empty) empty.hidden = true;
+    cards.forEach((c) => {
+      const show = c.dataset.match === match;
+      if (show && c.hidden) {
+        c.hidden = false;
+        c.classList.remove('pop');
+        void c.offsetWidth; // restart the pop animation
+        c.classList.add('pop');
+      } else if (!show) {
+        c.hidden = true;
+        c.classList.remove('pop');
+      }
+    });
+  };
+
+  chips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const q = chip.dataset.q as keyof Answers;
+      (answers as any)[q] = chip.dataset.v;
+      document.querySelectorAll<HTMLButtonElement>(`.chip[data-q="${q}"]`).forEach((c) => {
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  document.getElementById('quiz-reset')?.addEventListener('click', () => {
+    delete answers.light; delete answers.care; delete answers.pets;
+    chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+    render();
+  });
+</script>
+</body>
+</html>

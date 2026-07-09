@@ -1,0 +1,72 @@
+---
+import PlantIllo from './PlantIllo.astro';
+
+interface Plant {
+  id: string; kind: string; name: string; latin: string; price: string;
+  badge: string; badgeClay?: boolean; pet: boolean;
+  sun: number; water: number; effort: number;
+  say: string; alt: string;
+}
+interface Props { plant: Plant; }
+const { plant } = Astro.props;
+
+const meters: Array<[string, string, number]> = [
+  ['light', 'sun', plant.sun],
+  ['water', 'drop', plant.water],
+  ['effort', 'sprout', plant.effort],
+];
+---
+<article class="plant-card" data-plant={plant.id}>
+  <figure class="plant-fig">
+    <div class="illo-blob">
+      <PlantIllo kind={plant.kind} label={plant.alt} />
+    </div>
+    <span class:list={['badge', { 'badge--clay': plant.badgeClay }]}>{plant.badge}</span>
+  </figure>
+  <h3 class="plant-name">{plant.name}</h3>
+  <p class="plant-latin">{plant.latin}</p>
+  <dl class="meters">
+    {meters.map(([label, icon, level]) => (
+      <div class="meter">
+        <dt>
+          {icon === 'sun' && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" />
+            </svg>
+          )}
+          {icon === 'drop' && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 C 12 3 5.5 10.5 5.5 15 a6.5 6.5 0 0 0 13 0 C 18.5 10.5 12 3 12 3 Z" />
+            </svg>
+          )}
+          {icon === 'sprout' && (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21 v-8" /><path d="M12 13 C 12 8 8 6 3.5 6.5 C 4 11 8 13 12 13 Z" /><path d="M12 11 C 12 7 15 4.5 20.5 5 C 20 9.5 16 11.5 12 11 Z" />
+            </svg>
+          )}
+          {label}
+        </dt>
+        <dd>
+          <span class="dots" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((i) => <span class:list={['dot', { on: i <= level }]} />)}
+          </span>
+          <span class="sr-only">{level} of 5</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p class="plant-say">&ldquo;{plant.say}&rdquo;</p>
+  <div class="plant-foot">
+    <span class="price">{plant.price}</span>
+    {plant.pet && (
+      <span class="pet-tag">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <ellipse cx="6" cy="9.5" rx="2" ry="2.6" /><ellipse cx="18" cy="9.5" rx="2" ry="2.6" />
+          <ellipse cx="9.6" cy="5.8" rx="1.9" ry="2.5" /><ellipse cx="14.4" cy="5.8" rx="1.9" ry="2.5" />
+          <path d="M12 11 c-3.2 0-5.6 2.6-5.6 5.1 0 1.6 1.2 2.6 2.7 2.6 1.1 0 1.9-.5 2.9-.5 1 0 1.8.5 2.9.5 1.5 0 2.7-1 2.7-2.6 0-2.5-2.4-5.1-5.6-5.1Z" />
+        </svg>
+        pet-safe
+      </span>
+    )}
+  </div>
+</article>
